@@ -20,7 +20,7 @@
       "elements": {
         "platform_code": {
           "description": "The unique platform code within Copernicus In Situ TAC. This attribute is used in the naming of the platform and the respective files naming.",
-          "column_type": "int"
+          "column_type": "str"
         },
         "platform_name": {
           "description": "The human readable name of the platform. This attribute may have an empty fill value.",
@@ -28,15 +28,15 @@
         },
         "wmo_platform_code": {
           "description": "WMO (World Meteorological Organization) identifier for the platform. The WMO identifier is the WMO call sign (from World Meteorological Organisation). This code is highly recommended, it appears in the wmo_platform_code global attribute of the NetCDF data files. More information on WMO call signs: http://www.wmo.int/pages/prog/amp/mmop/wmo-number-rules.html When WMO code is not available, the platform code is a unique code assigned by a Production Unit (or agreed between PUs).",
-          "column_type": "int"
+          "column_type": "str"
         },
         "ices_platform_code": {
           "description": "It contains the platform code assigned by ICES (International Council for the Exploration of the Sea). If it does not exist (example: drifting buoys do not have ICES codes), the attribute has an empty fill value.",
-          "column_type": "int"
+          "column_type": "str"
         },
         "coriolis_platform": {
           "description": "The human readable name of the CORIOLIS platform. This attribute may have an empty fill value.",
-          "column_type": "int"
+          "column_type": "str"
         },
         "transmitter_system": {
           "description": "The name of the transmitter system (e.g. ARGOS or IRIDIUM)",

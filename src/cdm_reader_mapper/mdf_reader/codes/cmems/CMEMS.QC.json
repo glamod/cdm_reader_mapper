@@ -5,7 +5,8 @@
   "3": "Bad data that are potentially correctable",
   "4": "Bad data",
   "5": "Value changed",
-  "6": "-",
-  "8": "Estimated value",
+  "6": "Value below detection",
+  "7": "Nominal Value",
+  "8": "Interpolated value",
   "9": "Missing value"
 }
