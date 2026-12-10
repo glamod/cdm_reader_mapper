@@ -502,6 +502,9 @@ def parse_netcdf(
             else:
                 missing_values.append(index)
 
+    if len(ds.dims) == 0:
+        ds = ds.expand_dims("index")
+
     df = ds[list(renames)].to_dataframe().reset_index()
     df = df[list(renames)].rename(columns=renames)
 
