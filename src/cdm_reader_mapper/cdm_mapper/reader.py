@@ -233,6 +233,7 @@ def _read_multiple_files(
 
     # See if there's anything at all:
     full_pattern = get_filename([prefix, suffix_pattern], path=inp_dir, extension=extension, separator=separator)
+    logger.info(full_pattern)
     path_pattern = Path(full_pattern)
     base_dir = path_pattern.parent
     file_pattern = path_pattern.name
@@ -251,13 +252,10 @@ def _read_multiple_files(
             continue
 
         logger.info("Getting file path for pattern %s", table)
-        table_pattern = [table]
-        if prefix:
-            table_pattern = [prefix] + table_pattern
-        if suffix:
-            table_pattern = table_pattern + [suffix_pattern]
+        table_pattern = [prefix, table, suffix_pattern]
 
         full_table_pattern = get_filename(table_pattern, path=inp_dir, extension=extension, separator=separator)
+        logger.info(full_table_pattern)
         table_path_pattern = Path(full_table_pattern)
         table_base_dir = table_path_pattern.parent
         table_file_pattern = table_path_pattern.name

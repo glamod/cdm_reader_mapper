@@ -65,11 +65,17 @@ def get_filename(
     if len(pattern) == 1:
         name = pattern[0]
     else:
-        if not separator:
-            raise ValueError("Length of pattern is greater than 1. A separator must be set.")
-        name = separator.join(filter(None, pattern))
+        name = ""
+        for p in pattern:
+            if p is None or len(p) == 0:
+                continue
+            if not separator:
+                raise ValueError("Length of pattern is greater than 1. A separator must be set.")
+            if name and not (p.startswith("*") and not name.endswith("*")):
+                name += separator
+            name += p
 
     filename = f"{name}{extension}"
 
-    p = Path(path)
-    return str(p / filename)
+    path = Path(path)
+    return str(path / filename)
