@@ -468,7 +468,7 @@ def parse_netcdf(
         }
     """
     sections = set(sections) if sections is not None else None
-    excludes = set(excludes) if excludes else set()
+    excludes = set(excludes or [])
 
     missing_values = []
     attrs = {}
@@ -484,8 +484,7 @@ def parse_netcdf(
         if order in excludes or (sections is not None and order not in sections):
             continue
 
-        header = ospec.get("header", {})
-        if header.get("disable_read") is True:
+        if ospec.get("header", {}).get("disable_read") is True:
             disables.append(order)
             continue
 
@@ -508,19 +507,14 @@ def parse_netcdf(
     df = ds[list(renames)].to_dataframe().reset_index()
     df = df[list(renames)].rename(columns=renames)
 
-    if disables:
-        df[disables] = np.nan
+    df[disables] = np.nan
 
-    obj_cols = df.select_dtypes(include="object").columns
-    for col in obj_cols:
+    for col in df.select_dtypes(include="object"):
         s = df[col].str.decode("utf-8").str.strip()
         df[col] = s.map(lambda x: True if x == "" else x)
 
-    for k, v in attrs.items():
-        df[k] = v.replace("\n", "; ")
-
-    if missing_values:
-        df[missing_values] = False
+    df = df.assign(**attrs)
+    df[missing_values] = False
 
     return df
 
