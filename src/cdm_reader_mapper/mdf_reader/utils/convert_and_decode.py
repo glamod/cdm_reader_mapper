@@ -66,11 +66,13 @@ def to_numeric(x: Any, scale: Decimal, offset: Decimal) -> Decimal | bool:
         x = x.strip()
         x = x.replace(" ", "0")
 
+    x = str(x)
+
     if len(x) == 0:
         return True
 
     try:
-        x_dec = Decimal(str(x))
+        x_dec = Decimal(x)
         decimal_places = max_decimal_places(offset, scale, x_dec)
         result = offset + x_dec * scale
 
