@@ -67,7 +67,7 @@ def get_filename(
     else:
         name = ""
         for p in pattern:
-            if p is None:
+            if p is None or len(p) == 0:
                 continue
             if not separator:
                 raise ValueError("Length of pattern is greater than 1. A separator must be set.")
